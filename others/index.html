@@ -1,0 +1,206 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mofu 毛芙 · 心情日记</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;--ink:#27241e;--muted:#756f64;--paper:#fffcf6;--tone:#ffcb72;--pale:#ffeabe;--accent:#995314;--line:#34280f15;--fill:#f3efe7;font:15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC",sans-serif;color:var(--ink);background:var(--paper)}
+button,input,textarea{background:none;border:0;padding:0;color:inherit;font:inherit}button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;gap:7px;transition:scale .19s,background .3s;touch-action:manipulation;user-select:none}button:active{scale:.96}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}svg{width:21px;height:21px;stroke-width:1.8;flex-shrink:0;pointer-events:none}h1,h2,h3,p{margin:0}h2{font-size:26px;letter-spacing:-1px}h3{font-size:17px}small,.small{font-size:13px;color:var(--muted)}[hidden]{display:none!important}
+main{width:100%;height:100%;background:var(--paper);overflow:hidden;position:relative;container-type:size;isolation:isolate}
+#tint{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 85% 55% at 50% 34%,var(--tone),var(--pale) 58%,transparent 100%);opacity:.79;transition:opacity .5s}
+header,nav,.row,.group{display:flex;align-items:center;justify-content:space-between}.group{justify-content:flex-start;gap:9px}header{height:76px;padding:18px 6% 0;position:absolute;inset:0 0 auto;z-index:3}header b{font:italic 800 29px Georgia;letter-spacing:-2px}
+.round{width:41px;height:41px;border-radius:50%;background:#ffffffb3;box-shadow:0 2px 6px #482b0a08,inset 0 0 0 1px #3122070c}
+article{position:absolute;inset:76px 0 81px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:12px 6% 20px}
+#home{padding:0;overflow:hidden;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+#home h2{font-size:clamp(21px,6.3cqw,27px);font-weight:600;margin-top:7px}
+#date{color:#6b5c45;font-size:13px;font-weight:500}
+#stage{width:100%;height:min(71cqw,34cqh);position:relative;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab}
+.fur{aspect-ratio:1;display:block;flex-shrink:0;background-image:url(./assets/moods.webp);background-position:var(--x) var(--y);background-size:300% 200%;background-repeat:no-repeat;pointer-events:none}
+#big{width:min(69cqw,33cqh);position:absolute;filter:drop-shadow(0 8px 6px #6b391117);animation:float 3.6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -7px}}#shade{position:absolute;bottom:-1%;width:47%;height:6%;border-radius:50%;background:radial-gradient(ellipse,#582b1257,transparent 70%);filter:blur(4px);animation:breathe 3.6s infinite}
+@keyframes breathe{50%{scale:.83;opacity:.62}}
+#bubble{position:absolute;top:4%;right:6%;border-radius:22px;background:#fffdf7;padding:10px 14px;font-size:13px;box-shadow:0 4px 14px #28150412;rotate:4deg}
+#bubble:after{content:'';position:absolute;background:inherit;width:11px;height:11px;bottom:-4px;left:24px;rotate:45deg}#stage .star{position:absolute;pointer-events:none;color:white;font-size:26px}
+#label{display:flex;justify-content:center;align-items:center;gap:14px;font-size:28px;letter-spacing:-1px}#label:before,#label:after{content:'';width:24px;height:1px;background:currentColor;opacity:.24}#line{margin-top:4px;color:#665f54;font-size:14px}
+.picker{width:91%;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;isolation:isolate;position:relative;touch-action:none}
+.picker:before{content:'';position:absolute;inset:0 auto 0 0;width:calc((100% - 15px)/6);background:#fff;border-radius:30px;box-shadow:0 4px 9px #4d321015,inset 0 0 0 1.5px var(--tone);transform:translateX(calc(var(--n)*(100% + 3px)));transition:transform .42s cubic-bezier(.19,.94,.19,1.13);z-index:-1}
+.picker button{flex-direction:column;font-size:12px;gap:5px;color:#6b645a;padding:9px 0 11px;min-width:0;touch-action:none}
+.picker .fur{width:min(10.8cqw,5.7cqh);transition:scale .3s}.picker button[aria-pressed=true]{color:var(--ink);font-weight:650}.picker button[aria-pressed=true] .fur{scale:1.11}
+.primary{width:100%;min-height:55px;background:#27251f;color:#fffdf7;border-radius:30px;font-weight:550;letter-spacing:.4px;box-shadow:0 5px 11px #42280a1a,inset 0 1px 2px #ffffff20}
+#write{width:88%;margin:3px 0 0;font-size:16px}#write svg{width:18px}
+nav{position:absolute;inset:auto 0 0;padding:7px 8% 14px;height:81px;background:var(--paper)}nav button{width:30%;height:100%;flex-direction:column;font-size:11px;font-weight:500;color:#817b72;gap:4px}nav button svg{width:23px;height:23px}nav .on{color:#222018;font-weight:650}nav .on svg{stroke-width:2.3;fill:var(--pale)}
+.sheet{position:absolute;inset:0;background:#32251452;backdrop-filter:blur(6px);z-index:6;display:flex;align-items:flex-end}
+section{width:100%;max-height:94%;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:32px 32px 0 0;padding:18px 6% 26px;scrollbar-width:none;box-shadow:0 -12px 46px #1e180d13}
+section h2{font-size:22px}section h3{margin:18px 0 12px;font-size:16px}
+#editor .picker{width:100%;margin:14px 0}#editor .picker button{font-size:11px}#editor .picker .fur{width:9.5cqw}
+#tags{display:flex;gap:7px;flex-wrap:wrap}#tags button,.chip{border-radius:21px;background:var(--fill);padding:9px 15px;font-size:14px}
+#tags [aria-pressed=true],.chip.on{background:var(--ink);color:white}
+textarea{background:var(--fill);padding:15px;border-radius:18px;width:100%;margin-top:17px;font-size:16px;line-height:1.6;resize:none;height:105px}textarea:focus{outline:2px solid var(--tone)}
+input[type=datetime-local]{padding:9px 11px;font-size:14px;border-radius:14px;background:var(--fill);max-width:100%}
+#save{margin-top:18px}#remove{color:#a03926;font-size:14px;width:100%;margin-top:18px}
+.card{background:white;border-radius:25px;box-shadow:0 3px 9px #38210607,inset 0 0 0 1px var(--line);padding:17px;margin:16px 0}
+#month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:4px 0;margin-top:14px}
+#month>small{margin-bottom:7px}#month button{border-radius:16px;display:flex;flex-direction:column;gap:2px;height:57px;font-size:12px}
+#month .fur{width:min(8cqw,36px)}#month button.chosen{background:var(--pale);box-shadow:inset 0 0 0 1px var(--tone)}
+#month button:disabled{opacity:.3;cursor:default}.dot{height:8cqw;display:grid;place-items:center;color:#cfc6b8}
+#month .today{font-weight:bold;color:#984516}.link{color:var(--accent);font-weight:550;font-size:14px}
+.log{display:flex;align-items:flex-start;text-align:left;width:100%;padding:15px 0;gap:12px;border-bottom:1px solid var(--line)}.log .fur{width:56px}.log>div{flex:1;min-width:0}.log p{line-height:1.55;font-size:14px;word-break:break-word;white-space:pre-wrap;margin-top:6px}.log small{display:block;margin-top:4px}.log .row small{margin:0}
+.empty{text-align:center;padding:28px 0;color:var(--muted);line-height:1.85}.empty .fur{width:118px;margin:0 auto 15px}
+#report h2,#diary h2{font-size:27px}.segments{display:flex;border-radius:23px;background:var(--fill);padding:3px}.segments button{font-size:13px;padding:8px 13px;border-radius:24px}.segments .on{background:white;box-shadow:0 2px 5px #4328130d}
+#summary{margin-top:10px;font-size:14px;color:var(--muted)}#insights p,#options p{color:var(--muted);font-size:14px;line-height:1.75;margin:10px 0 16px}
+.stat{margin:13px 0;display:flex;align-items:center;gap:10px;font-size:14px}.stat .fur{width:36px}.stat>span{height:10px;flex:1;border-radius:8px;background:var(--fill)}.stat i{display:block;height:100%;border-radius:10px;transform-origin:left;animation:grow .55s both}@keyframes grow{from{transform:scaleX(0)}}.stat small{width:36px;text-align:right}
+#options .item{justify-content:space-between;min-height:58px;width:100%;border-bottom:1px solid var(--line);font-weight:500}#options .item svg{width:18px}
+#toast{position:absolute;left:50%;translate:-50%;bottom:88px;padding:12px 18px;background:var(--ink);color:white;border-radius:23px;font-size:14px;z-index:30;pointer-events:none;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.quiet *{transition:none!important;animation:none!important}</style></head><body>
+<main><div id="tint"></div>
+<header><div class="group"><b>Mofu.</b></div><div class="group"><button class="round" id="settings" aria-label="设置"><svg class="lucide lucide-sliders-horizontal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></button></div></header>
+<article id="home">
+<div><div id="date"></div><h2>此刻，心情怎么样？</h2></div>
+<div id="stage" role="button" tabindex="0" aria-label="轻触毛球，左右滑动切换心情"><div id="shade"></div><i id="big" class="fur"></i><span id="bubble" hidden></span></div>
+<div><h3 id="label"></h3><p id="line"></p></div>
+<div class="picker"></div><button id="write" class="primary"><svg class="lucide lucide-feather" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z"/><path d="M16 8 2 22"/><path d="M17.488 15H9"/></svg> 记下这一刻</button>
+</article>
+<article id="diary" hidden><div class="row"><h2>心情日历</h2><button class="link" id="today">回到今天</button></div>
+<div class="card"><div class="row"><button id="prev" class="round" aria-label="上个月"><svg class="lucide lucide-chevron-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><b id="monthName"></b><button id="next" class="round" aria-label="下个月"><svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div><div id="month"></div></div>
+<div class="row"><h3 id="dayTitle"></h3><button id="add" class="link"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg> 记一笔</button></div><div id="logs"></div></article>
+<article id="report" hidden><div class="row"><h2>心情回顾</h2><div class="segments"><button>近 7 天</button><button>近 30 天</button></div></div><div id="summary"></div><div id="insights"></div></article>
+<nav><button class="on"><svg class="lucide lucide-smile" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10V9"/><path d="M16.472 15a6 6 0 0 1-8.943 0"/><path d="M9 10V9"/><circle cx="12" cy="12" r="10"/></svg> 此刻</button><button><svg class="lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg> 日历</button><button><svg class="lucide lucide-chart-no-axes-column" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></svg> 回顾</button></nav>
+<div class="sheet" id="editor" hidden><section><div class="row"><h2>记录心情</h2><button class="round close" aria-label="关闭"><svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="picker"></div><div class="row"><small>记录时间</small><input type="datetime-local" aria-label="记录时间" id="when"></div><h3>和什么有关？ <small>可多选</small></h3><div id="tags"></div><textarea placeholder="哪一个瞬间让你有了这种感觉？" maxlength="800" aria-label="心情笔记"></textarea><button id="save" class="primary">保存</button><button id="remove" hidden>删除这条记录</button></section></div>
+<div class="sheet" id="options" hidden><section><div class="row"><h2>我的日记</h2><button class="round close" aria-label="关闭"><svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><p id="privacy"></p><button class="item" id="download">导出记录 · JSON <svg class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></button><button class="item" id="motion">减少动态效果 <svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><p>原生 Web Animations API 驱动毛球呼吸、星芒粒子与抛物线飞入日历动效。</p></section></div>
+<div id="toast" hidden role="status"></div>
+</main><script>
+const INIT_STATE='moods'
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],body=document.body,big=$('#big'),stage=$('#stage'),editor=$('#editor'),options=$('#options')
+const moods=[
+['生气','先让这团火待一会儿。','我有点炸毛！','#fa9583','#ffe2d8','#a33321'],
+['难过','不必急着开心起来。','可以在这里靠一会儿。','#d4b4dc','#f4e6f5','#79528a'],
+['疲惫','今天已经做了很多了。','借你的手心打个盹。','#dcbea3','#f5e8da','#865738'],
+['平静','这一刻，刚刚好。','一起慢慢呼吸。','#bfce89','#eff0d4','#536622'],
+['开心','把这份好心情装进口袋。','再摸一下！','#ffca67','#ffefc9','#95500d'],
+['雀跃','好想把这件事说给你听。','开心到起飞！','#ff9ca8','#ffe4e4','#ae3650']]
+const tags=['工作','学习','家人','朋友','感情','睡眠','运动','美食','天气','独处','身体','其他']
+const pages=['home','diary','report'],pad=n=>String(n).padStart(2,'0')
+function dateKey(d=new Date()){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function shift(n){let d=new Date();d.setDate(d.getDate()+n);return dateKey(d)}
+const localTime=()=>dateKey()+'T'+pad(new Date().getHours())+':'+pad(new Date().getMinutes())
+function caption(d){return +d.slice(5,7)+' 月 '+ +d.slice(8,10)+' 日'}
+function el(tag,cls='',text=''){let b=document.createElement(tag);b.className=cls;b.textContent=text;return b}
+function skin(e,i){e.style.setProperty('--x',i%3*50+'%');e.style.setProperty('--y',i<3?'0%':'100%');return e}
+function fur(i){return skin(el('i','fur'),i)}
+function makeDemo(){
+  let seq=[4,2,3,1,5,4,0,2,3,4,4,5,1,3,2,4,5,0,3,4],notes=['等了很久的公交，还是错过了。','计划变了，有点失落。','昨晚睡得有点迟。','散步时在河边坐了十分钟。','路过的花店送了我一枝小雏菊。','老朋友突然来找我吃饭！']
+  return seq.map((m,i)=>({id:'demo'+i,time:i?shift(-i)+'T'+pad(10+i%11)+':18':localTime(),m,note:notes[m],tags:[[tags[(i+2)%8]],['独处'],['睡眠'],['运动','独处'],['天气'],['朋友','美食']][m]}))
+}
+let mood=4,tab=0,day=dateKey(),range=7,editing=null,selected=[],entries=makeDemo(),toastId,bubbleId,quiet=matchMedia('(prefers-reduced-motion:reduce)').matches
+function toast(s){clearTimeout(toastId);$('#toast').hidden=false;$('#toast').textContent=s;toastId=setTimeout(()=>$('#toast').hidden=true,1600)}
+function data(){return entries}
+function commit(arr){arr.sort((a,b)=>b.time.localeCompare(a.time));entries=arr;return true}
+function move(e,k,t=470){if(!quiet)e.animate(k,{duration:t,easing:'cubic-bezier(.2,.85,.25,1)'})}
+function bounce(i){
+let seq=[[0,-6,6,-4,3,0],[0,-6,-3,0],[0,4,0],[0,1,0],[0,-5,3,0],[0,-11,9,-5,0]][i]
+move(big,seq.map((r,j)=>({transform:'translateY('+(j&&j<seq.length-1?[0,5,8,-4,-13,-26][i]:0)+'px) rotate('+r+'deg)'})),i===0?420:650)
+}
+function pet(){
+bounce(mood);let b=$('#bubble');b.textContent=moods[mood][2];b.hidden=false;clearTimeout(bubbleId);bubbleId=setTimeout(()=>b.hidden=true,1650);move(b,[{scale:'.5',opacity:0},{scale:1.1},{scale:1}])
+if(quiet)return
+for(let i=0;i<6;i++){let s=el('span','star',['!','·','z','✧','✦','♥'][mood]);stage.append(s);s.style.left=(i%2?72:21)+'%';s.style.top=(25+Math.random()*47)+'%';s.animate([{opacity:0},{opacity:1,offset:.3},{opacity:0,translate:(i%2?1:-1)*(12+Math.random()*50)+'px -62px',rotate:i*13+'deg'}],700+i*75).finished.then(()=>s.remove())}}
+function choose(i,animate=true){
+let prev=mood;mood=i;let [title,line,,tone,pale,accent]=moods[i];$('#bubble').hidden=true;let tint=$('#tint'),before=getComputedStyle(tint).backgroundImage
+body.style.cssText='--tone:'+tone+';--pale:'+pale+';--accent:'+accent
+skin(big,i);$('#label').textContent=title;$('#line').textContent=line
+all('.picker').forEach(p=>{p.style.setProperty('--n',i);[...p.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))})
+if(animate&&prev!==i){if(!quiet&&tab===0){let fade=el('div');fade.style.cssText='position:absolute;inset:0;z-index:-1;pointer-events:none';fade.style.backgroundImage=before;tint.after(fade);fade.animate([{opacity:.8},{opacity:0}],{duration:400}).finished.then(()=>fade.remove())}bounce(i);move($('#label'),[{opacity:.3,translate:'0 7px'},{opacity:1,translate:'0 0'}],320)}}
+all('.picker').forEach(p=>{moods.forEach((m,i)=>{let b=el('button','',m[0]);b.prepend(fur(i));b.onclick=e=>{if(!e.detail)choose(i)};p.append(b)})
+function slide(e){let r=p.getBoundingClientRect();choose(Math.min(5,Math.max(0,Math.floor(6*(e.clientX-r.left)/r.width))))}
+p.onpointerdown=e=>{p.setPointerCapture(e.pointerId);slide(e)};p.onpointermove=e=>{if(p.hasPointerCapture(e.pointerId))slide(e)}})
+let start
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);start={x:e.clientX,m:mood}}
+stage.onpointermove=e=>{if(!start)return;let d=e.clientX-start.x;big.style.rotate=Math.max(-14,Math.min(14,d*.12))+'deg';big.style.left='calc(50% - min(34.5cqw,16.5cqh) + '+Math.max(-22,Math.min(22,d*.23))+'px)';choose(Math.max(0,Math.min(5,start.m+Math.round(d/58))))}
+stage.onpointerup=e=>{if(start&&Math.abs(e.clientX-start.x)<10)pet();stage.onpointercancel()}
+stage.onpointercancel=()=>{start=null;big.style.rotate=big.style.left=''}
+stage.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')pet();if(e.key.startsWith('Arrow'))choose(Math.max(0,Math.min(5,mood+(e.key==='ArrowLeft'?-1:1))))}
+function page(i,anim=true){all('.flying').forEach(e=>e.remove());tab=i;all('article').forEach((a,j)=>a.hidden=j!==i);all('nav button').forEach((b,j)=>b.classList.toggle('on',i===j));$('#tint').style.opacity=i?.2:.79;let a=$('#'+pages[i]);a.scrollTop=0;if(anim)move(a,[{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],350);if(i===1)calendar();if(i===2)report();$('#date').textContent=caption(dateKey())+'　星期'+'日一二三四五六'[new Date().getDay()]}
+all('nav button').forEach((b,i)=>b.onclick=()=>page(i))
+function sheet(s,anim=true){s.hidden=false;s.firstChild.scrollTop=0;if(anim)move(s.firstChild,[{translate:'0 100%'},{translate:'0 0'}]);$('header').inert=true;$('nav').inert=true;$('#'+pages[tab]).inert=true}
+function closeSheet(){editor.hidden=options.hidden=true;all('article,header,nav').forEach(b=>b.inert=false)}
+all('.sheet').forEach(s=>{s.onclick=e=>{if(e.target===s)closeSheet()};s.querySelector('.close').onclick=closeSheet})
+onkeydown=e=>{if(e.key==='Escape')closeSheet()}
+tags.forEach(t=>{let b=el('button','',t);b.onclick=()=>{selected=selected.includes(t)?selected.filter(x=>x!==t):[...selected,t];refreshTags()};$('#tags').append(b)})
+function refreshTags(){all('#tags button').forEach(b=>b.setAttribute('aria-pressed',selected.includes(b.textContent)))}
+function edit(o=null,anim=true){editing=o;selected=o?[...o.tags]:[];refreshTags();if(o)choose(o.m,false)
+$('#editor h2').textContent=o?'编辑心情':'记录心情';$('#remove').hidden=!o;$('#when').max=localTime();$('#when').value=o?o.time:(tab===1?day:dateKey())+localTime().slice(10);$('textarea').value=o?o.note:'';sheet(editor,anim)}
+$('#write').onclick=$('#add').onclick=()=>edit()
+$('#save').onclick=()=>{
+let time=$('#when').value;if(!time||time>localTime()||!$('#when').checkValidity())return toast('请选择有效的记录时间，不能晚于现在')
+let o={id:editing?editing.id:Date.now()+'-'+Math.random(),time,m:mood,note:$('textarea').value.trim(),tags:[...selected]}
+if(!commit([o,...data().filter(r=>r.id!==o.id)]))return
+let origin=$('#editor [aria-pressed=true] .fur').getBoundingClientRect()
+day=time.slice(0,10);closeSheet();page(1)
+if(!quiet){
+let target=$('#month .chosen .fur'),end=target.getBoundingClientRect(),sprite=fur(o.m)
+sprite.style.cssText+=';position:fixed;z-index:50;pointer-events:none;width:100px;left:'+(end.left+end.width/2-50)+'px;top:'+(end.top+end.height/2-50)+'px'
+sprite.classList.add('flying');body.append(sprite)
+let x=origin.left+origin.width/2-end.left-end.width/2,y=origin.top+origin.height/2-end.top-end.height/2
+sprite.animate([{transform:'translate('+x+'px,'+y+'px) scale(.44)'},{transform:'translate('+x*.5+'px,'+(y*.48-72)+'px) scale(1) rotate(-12deg)',offset:.44},{transform:'scale('+(end.width/100)+')'}],{duration:680,easing:'cubic-bezier(.24,.66,.35,1)'}).finished.then(()=>sprite.remove())
+}
+toast('已飞入心情日历 ✓')
+move($('#month .chosen'),[{scale:.5},{scale:1.2},{scale:1}],600)}
+$('#remove').onclick=()=>{if(editing&&commit(data().filter(o=>o.id!==editing.id))){closeSheet();calendar();toast('记录已删除')}}
+function calendar(){
+let d=new Date(day+'T12:00'),y=d.getFullYear(),m=d.getMonth(),end=new Date(y,m+1,0).getDate(),start=new Date(y,m,1).getDay(),root=$('#month')
+$('#monthName').textContent=y+' 年 '+(m+1)+' 月';$('#next').disabled=day.slice(0,7)>=dateKey().slice(0,7);$('#next').style.opacity=$('#next').disabled?.3:1;root.replaceChildren()
+for(let w of '一二三四五六日')root.append(el('small','',w))
+for(let i=0;i<(start+6)%7;i++)root.append(el('i'))
+let byDay=new Map();for(let o of data()){let k=o.time.slice(0,10);if(!byDay.has(k))byDay.set(k,[]);byDay.get(k).push(o)}
+for(let i=1;i<=end;i++){let k=dateKey(new Date(y,m,i)),r=byDay.get(k)||[],b=el('button',k===day?'chosen':'');b.classList.toggle('today',k===dateKey());b.append(r.length?fur(r[0].m):el('i','dot','·'),el('span','',i));b.disabled=k>dateKey();b.ariaLabel=k+'，'+r.length+' 条记录';b.onclick=()=>{day=k;calendar()};root.append(b)}
+let items=byDay.get(day)||[],logs=$('#logs');logs.replaceChildren();$('#dayTitle').textContent=(day===dateKey()?'今天':caption(day))+' · '+items.length+' 条'
+if(!items.length)logs.append(el('div','empty','这天还没有留下毛球。'))
+items.forEach(o=>{let b=el('button','log'),txt=el('div'),row=el('div','row');row.append(el('b','',moods[o.m][0]),el('small','',o.time.slice(11)));txt.append(row);if(o.tags.length)txt.append(el('small','',o.tags.join(' · ')));if(o.note)txt.append(el('p','',o.note));b.append(fur(o.m),txt);b.onclick=()=>edit(o);logs.append(b)})}
+$('#today').onclick=()=>{day=dateKey();calendar()}
+function month(n){let d=new Date(day+'T12:00');d.setDate(1);d.setMonth(d.getMonth()+n);day=dateKey(d);if(day.slice(0,7)===dateKey().slice(0,7))day=dateKey();calendar()}
+$('#prev').onclick=()=>month(-1);$('#next').onclick=()=>month(1)
+function report(){
+all('.segments button').forEach((b,i)=>b.classList.toggle('on',i===Number(range===30)))
+let since=shift(1-range),a=data().filter(o=>o.time>=since&&o.time<=localTime()),days=new Set(a.map(o=>o.time.slice(0,10))).size,root=$('#insights');root.replaceChildren()
+$('#summary').textContent=caption(since)+' — '+caption(dateKey())+'　·　'+days+' 天，'+a.length+' 条记录'
+if(!a.length){let empty=el('div','empty','这个时段还没有记录');empty.prepend(fur(3));let b=el('button','primary','记下现在的心情');b.onclick=()=>edit();root.append(empty,b);return}
+let stats=el('div','card'),counts=moods.map((m,i)=>a.filter(o=>o.m===i).length)
+stats.append(el('h3','','心情分布'))
+counts.forEach((v,i)=>{let r=el('div','stat'),bar=el('span'),fill=el('i');fill.style.cssText='width:'+100*v/a.length+'%;background:'+moods[i][3];bar.append(fill);r.append(fur(i),el('b','',moods[i][0]),bar,el('small','',v+' 次'));stats.append(r)})
+root.append(stats)
+let topics=el('div','card');topics.append(el('h3','','常提到的事'));let ts=tags.map(t=>[t,a.filter(o=>o.tags.includes(t)).length]).filter(t=>t[1]).sort((a,b)=>b[1]-a[1]);if(!ts.length)topics.append(el('p','','记录时选择相关标签，就能看到它们出现的次数。'))
+ts.forEach(t=>{let b=el('button','chip',t[0]+' · '+t[1]);b.style.margin='12px 6px 0 0';b.onclick=()=>{day=a.find(o=>o.tags.includes(t[0])).time.slice(0,10);page(1)};topics.append(b)});root.append(topics,el('p','','每条记录可以有多个标签。点标签，回到最近一次提及它的那天。'))
+}
+all('.segments button').forEach((b,i)=>b.onclick=()=>{range=i?30:7;report()})
+function motion(){body.classList.toggle('quiet',quiet);big.style.animationPlayState=$('#shade').style.animationPlayState=quiet?'paused':'running';$('#motion svg').style.visibility=quiet?'visible':'hidden'}
+$('#motion').onclick=()=>{quiet=!quiet;motion()}
+$('#settings').onclick=()=>{$('#privacy').textContent='当前共 '+entries.length+' 条日记，支持实时新增、编辑、抛物线飞入日历与导出 JSON。';sheet(options)}
+$('#download').onclick=()=>{let a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,entries},null,2)],{type:'application/json'}));a.download='Mofu-'+dateKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+motion()
+if(INIT_STATE==='calendar'){choose(4,false);page(1,false)}
+else if(INIT_STATE==='report'){choose(4,false);page(2,false)}
+else if(INIT_STATE==='editor'){choose(5,false);page(0,false);edit(null,false);selected=['朋友','美食'];refreshTags();$('textarea').value='和老朋友吃到了超棒的抹茶舒芙蕾，晚风也很温柔！'}
+else{
+  choose(4,false);page(0,false)
+  let autoOn=!quiet,autoGen=0
+  const stopAuto=()=>{if(!autoOn)return;autoOn=false;autoGen++}
+  document.addEventListener('pointerdown',stopAuto,{capture:true,once:true})
+  document.addEventListener('keydown',stopAuto,{capture:true,once:true})
+  const wait=ms=>new Promise(r=>setTimeout(r,ms))
+  ;(async()=>{
+    const seq=[4,5,3,0,1,2],gen=autoGen
+    let idx=0
+    await wait(950)
+    while(autoOn&&gen===autoGen){
+      if(!document.hidden&&tab===0&&editor.hidden&&options.hidden){
+        pet()
+        await wait(1650)
+        if(!autoOn||gen!==autoGen)break
+        idx=(idx+1)%seq.length
+        choose(seq[idx],true)
+        await wait(1250)
+      }else{
+        await wait(600)
+      }
+    }
+  })()
+}
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"22eea9ea1b0c4ad4b7f409b1aa902f54","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body></html>
